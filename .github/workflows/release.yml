@@ -130,7 +130,7 @@ jobs:
 
       - name: Install Linux build dependencies
         if: runner.os == 'Linux'
-        uses: awalsh128/cache-apt-pkgs-action@v1.6.3
+        uses: awalsh128/cache-apt-pkgs-action@v2.0.4
         with:
           packages: libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
           version: tauri-v2
@@ -141,11 +141,11 @@ jobs:
 
       # Release builds per target; runs started from the Actions tab save on main, so the next
       # release restores them.
-      - uses: Swatinem/rust-cache@v2.9.2
+      - uses: Swatinem/rust-cache@v2.9.3
         with:
           key: release-${{ matrix.target }}
 
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -172,7 +172,7 @@ jobs:
       # bundles and latest.json only here, so local builds don't need the signing key.
       # The .sig files stay out of the release: latest.json carries each signature inline, and the
       # app never downloads them. Keep latest.json and the .app.tar.gz files; the updater needs them.
-      - uses: tauri-apps/tauri-action@v1.0.0
+      - uses: tauri-apps/tauri-action@v1.0.1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
